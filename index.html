@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Himalayan Explorers | Premium Adventure Tourism — Manali</title>
+    <meta name="description" content="Discover the beauty, adventure, and spirit of the Himalayas with The Himalayan Explorers. Authentic, safe, and premium experiences based in Manali, India.">
+    <meta name="keywords" content="Himalayan Explorers, Manali trekking, adventure tourism India, Mangal Thakur, camping Manali, Himalayan expeditions">
+    <meta name="author" content="The Himalayan Explorers">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="The Himalayan Explorers | Explore Beyond Limits">
+    <meta property="og:description" content="Premium adventure tourism and authentic Himalayan experiences based in Manali.">
+    <meta property="og:image" content="https://kommodo.ai/i/e4hl6UMCRo3MWeZBry9s">
+    <meta property="og:url" content="https://thehimalayanexplorers.com">
+    <meta property="og:type" content="website">
+
+    <!-- Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TravelAgency",
+      "name": "The Himalayan Explorers",
+      "image": "https://kommodo.ai/i/ueoSeLx4Be1d8ROB81vp",
+      "url": "https://thehimalayanexplorers.com",
+      "telephone": "+919418503080",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Nasogi",
+        "addressLocality": "Manali",
+        "addressRegion": "Himachal Pradesh",
+        "postalCode": "175131",
+        "addressCountry": "IN"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "bestRating": "5",
+        "ratingCount": "150"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Mangal Thakur"
+      }
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            accent: '#ea580c',
+                            warm: '#c2410c',
+                            light: '#fafaf9',
+                            muted: '#64748b',
+                            cream: '#fef7ee'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body { background: #ffffff; color: #334155; -webkit-font-smoothing: antialiased; }
+
+        /* ── Loader ── */
+        #loader {
+            position: fixed; inset: 0; z-index: 99999;
+            background: #fff; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            transition: opacity .7s ease, visibility .7s;
+        }
+        #loader.hide { opacity: 0; visibility: hidden; }
+        .loader-pulse { animation: lPulse 1.4s ease-in-out infinite; }
+        @keyframes lPulse {
+            0%,100% { opacity: .4; transform: scale(.96); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* ── Nav ── */
+        .nav-glass {
+            background: transparent; transition: all .4s ease;
+        }
+        .nav-glass.scrolled {
+            background: rgba(255,255,255,.97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 20px rgba(0,0,0,.06);
+        }
+        .nav-glass.scrolled .nl { color: #0f172a; }
+        .nav-glass.scrolled .nl-logo { color: #0f172a; }
+        .nav-glass.scrolled .nl-hamburger { color: #0f172a; }
+
+        /* ── Hero ── */
+        .hero-slide {
+            position: absolute; inset: 0; opacity: 0;
+            background-size: cover; background-position: center;
+            transition: opacity 1.6s ease-in-out, transform 9s ease-out;
+            transform: scale(1.06);
+        }
+        .hero-slide.active { opacity: 1; transform: scale(1); z-index: 10; }
+
+        /* ── Gallery Masonry ── */
+        .masonry { column-count: 1; column-gap: 1rem; }
+        @media(min-width:640px) { .masonry { column-count: 2; } }
+        @media(min-width:1024px) { .masonry { column-count: 3; } }
+        .m-item {
+            break-inside: avoid; margin-bottom: 1rem; overflow: hidden;
+            border-radius: .375rem; cursor: pointer; position: relative;
+        }
+        .m-item img { width: 100%; display: block; transition: transform .65s ease; }
+        .m-item:hover img { transform: scale(1.06); }
+        .m-item::after {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(15,23,42,.0); transition: background .4s ease;
+        }
+        .m-item:hover::after { background: rgba(15,23,42,.15); }
+
+        /* ── Lightbox ── */
+        #lightbox {
+            display: none; position: fixed; inset: 0; z-index: 99998;
+            background: rgba(15,23,42,.92); justify-content: center;
+            align-items: center; opacity: 0; transition: opacity .3s ease;
+        }
+        #lightbox.active { display: flex; opacity: 1; }
+        #lightbox img {
+            max-width: 92vw; max-height: 90vh; border-radius: 4px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.4);
+        }
+
+        /* ── Form Input ── */
+        .fi {
+            border: none; border-bottom: 1px solid #e2e8f0; border-radius: 0;
+            background: transparent; padding: .875rem 0; width: 100%;
+            font-size: 1rem; color: #0f172a; transition: border-color .3s;
+        }
+        .fi::placeholder { color: #94a3b8; }
+        .fi:focus { outline: none; border-color: #ea580c; }
+
+        /* ── Fade-in ── */
+        .fiu { opacity: 0; transform: translateY(28px); transition: all .7s cubic-bezier(.16,1,.3,1); }
+        .fiu.vis { opacity: 1; transform: translateY(0); }
+
+        /* ── Floating Contact Badge ── */
+        .float-contact-badge {
+            background: #fff; color: #0f172a; border-radius: .5rem;
+            padding: .5rem .75rem; box-shadow: 0 4px 20px rgba(0,0,0,.12);
+            font-size: .75rem; font-weight: 600; letter-spacing: .04em;
+            white-space: nowrap; transition: all .3s ease;
+        }
+        .float-contact-badge:hover { box-shadow: 0 6px 24px rgba(0,0,0,.18); transform: translateY(-2px); }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- ═══════════════════ LOADER ═══════════════════ -->
+    <div id="loader">
+        <img src="https://kommodo.ai/i/ueoSeLx4Be1d8ROB81vp" alt="Loading" class="w-20 loader-pulse">
+    </div>
+
+    <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+    <nav id="navbar" class="nav-glass fixed w-full z-[100] py-5 transition-all">
+        <div class="container mx-auto px-6 md:px-10 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="https://kommodo.ai/i/ueoSeLx4Be1d8ROB81vp" alt="Logo" class="w-11 h-11 rounded-full object-cover shadow transition-transform group-hover:scale-105">
+                <div class="hidden md:block leading-tight">
+                    <span class="nl-logo text-white font-serif font-semibold text-lg tracking-wide block transition-colors">The Himalayan</span>
+                    <span class="nl-logo text-white font-serif font-semibold text-lg tracking-wide block transition-colors">Explorers</span>
+                </div>
+            </a>
+
+            <!-- Desktop -->
+            <div class="hidden lg:flex items-center gap-10 text-[13px] font-medium tracking-[.14em] uppercase">
+                <a href="#home" class="nl text-white hover:text-brand-accent transition-colors">Home</a>
+                <a href="#about" class="nl text-white hover:text-brand-accent transition-colors">Our Story</a>
+                <a href="#founder" class="nl text-white hover:text-brand-accent transition-colors">Founder</a>
+                <a href="#why-us" class="nl text-white hover:text-brand-accent transition-colors">Why Us</a>
+                <a href="#gallery" class="nl text-white hover:text-brand-accent transition-colors">Gallery</a>
+                <a href="#contact" class="nl text-white hover:text-brand-accent transition-colors">Contact</a>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button id="mob-btn" class="nl-hamburger lg:hidden text-white text-2xl focus:outline-none transition-colors">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mob-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-2xl flex-col text-center py-8 space-y-5">
+            <a href="#home" class="mob-l block text-brand-dark font-medium tracking-[.12em] uppercase text-sm hover:text-brand-accent transition">Home</a>
+            <a href="#about" class="mob-l block text-brand-dark font-medium tracking-[.12em] uppercase text-sm hover:text-brand-accent transition">Our Story</a>
+            <a href="#founder" class="mob-l block text-brand-dark font-medium tracking-[.12em] uppercase text-sm hover:text-brand-accent transition">Founder</a>
+            <a href="#why-us" class="mob-l block text-brand-dark font-medium tracking-[.12em] uppercase text-sm hover:text-brand-accent transition">Why Us</a>
+            <a href="#gallery" class="mob-l block text-brand-dark font-medium tracking-[.12em] uppercase text-sm hover:text-brand-accent transition">Gallery</a>
+            <a href="#contact" class="mob-l block text-brand-dark font-medium tracking-[.12em] uppercase text-sm hover:text-brand-accent transition">Contact</a>
+            <a href="tel:+919418503080" class="mob-l inline-block bg-brand-accent text-white px-8 py-3 rounded-sm text-sm font-semibold tracking-widest uppercase mt-2">Call Now</a>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════ HERO ═══════════════════ -->
+    <header id="home" class="relative h-screen flex items-center justify-center overflow-hidden bg-brand-dark">
+        <div class="hero-slide active" style="background-image: url('https://kommodo.ai/i/e4hl6UMCRo3MWeZBry9s');"></div>
+        <div class="hero-slide" style="background-image: url('https://kommodo.ai/i/Ov280WsMAJF2R3CIMWUu');"></div>
+        <div class="hero-slide" style="background-image: url('https://kommodo.ai/i/YD3ozLt2lBZTwuu3Tvfn');"></div>
+
+        <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/60 z-20"></div>
+
+        <div class="relative z-30 container mx-auto px-6 text-center text-white flex flex-col items-center">
+            <p class="text-brand-accent uppercase tracking-[.35em] font-medium text-xs md:text-sm mb-5 fiu">The Himalayan Explorers</p>
+            <h1 class="font-serif text-[2.75rem] md:text-7xl lg:text-[5.5rem] font-medium mb-7 leading-[1.1] max-w-5xl fiu" style="transition-delay:.1s">
+                Explore Beyond Limits
+            </h1>
+            <p class="text-base md:text-lg font-light mb-12 max-w-xl mx-auto text-gray-200 leading-relaxed fiu" style="transition-delay:.2s">
+                Discover the beauty, adventure, and spirit of the Himalayas with a team that knows the mountains like home.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-5 fiu" style="transition-delay:.3s">
+                <a href="tel:+919418503080" class="w-full sm:w-auto bg-brand-accent text-white px-9 py-[.9rem] font-semibold uppercase tracking-[.15em] text-sm hover:bg-brand-warm transition-colors">
+                    <i class="fa-solid fa-phone mr-2 text-xs"></i>Call Now
+                </a>
+                <a href="https://wa.me/919418503080?text=Hello%20The%20Himalayan%20Explorers,%20I%20would%20like%20to%20know%20more%20about%20your%20adventures." target="_blank" class="w-full sm:w-auto border border-white/50 text-white px-9 py-[.9rem] font-semibold uppercase tracking-[.15em] text-sm hover:bg-white hover:text-brand-dark transition-all">
+                    <i class="fa-brands fa-whatsapp mr-2"></i>WhatsApp Us
+                </a>
+                <a href="#gallery" class="text-white font-medium uppercase tracking-[.12em] text-sm underline-offset-4 hover:underline transition hidden sm:block">
+                    Explore Gallery
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Cue -->
+        <a href="#about" class="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 text-white/60 hover:text-white transition flex flex-col items-center gap-2">
+            <span class="text-[10px] uppercase tracking-[.3em] font-medium">Scroll</span>
+            <i class="fa-solid fa-chevron-down text-xs animate-bounce"></i>
+        </a>
+    </header>
+
+    <!-- ═══════════════════ ABOUT US ═══════════════════ -->
+    <section id="about" class="py-24 lg:py-32 bg-white">
+        <div class="container mx-auto px-6 md:px-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-20">
+
+                <!-- Group Photo -->
+                <div class="w-full lg:w-1/2 fiu relative">
+                    <img src="https://kommodo.ai/i/gm3OF6tfjD5sph7YWG8L"
+                         alt="The Himalayan Explorers Group"
+                         class="w-full h-auto rounded object-cover aspect-[4/5] shadow-xl">
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -right-4 md:-right-8 bg-white p-5 rounded shadow-lg border border-gray-100 hidden md:flex items-center gap-3">
+                        <div class="text-[#f59e0b] text-lg flex gap-0.5">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="text-sm">
+                            <span class="font-bold text-brand-dark">5.0</span>
+                            <span class="text-brand-muted ml-1">Google</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text -->
+                <div class="w-full lg:w-1/2 fiu">
+                    <span class="text-brand-accent font-semibold uppercase tracking-[.2em] text-xs mb-4 block">About Us</span>
+                    <h2 class="font-serif text-4xl lg:text-5xl font-medium mb-8 text-brand-dark leading-tight">Our Story</h2>
+                    <p class="text-brand-muted mb-6 text-[1.05rem] leading-relaxed font-light">
+                        The Himalayan Explorers is more than an adventure company — we are a passionate community of mountain lovers dedicated to sharing the raw, untouched beauty of the Himalayas.
+                    </p>
+                    <p class="text-brand-muted mb-10 text-[1.05rem] leading-relaxed font-light">
+                        Built on the core principles of safety, authentic experiences, and deep respect for nature, our journeys are crafted to disconnect you from the noise and reconnect you with the wilderness. Whether traversing dense forests or witnessing high-altitude vistas, every moment is designed to stay with you for life.
+                    </p>
+                    <div class="grid grid-cols-2 gap-y-4 gap-x-8 text-brand-dark font-medium text-sm">
+                        <div class="flex items-center gap-3"><i class="fa-solid fa-mountain text-brand-accent w-5 text-center"></i> Authentic Trails</div>
+                        <div class="flex items-center gap-3"><i class="fa-solid fa-leaf text-brand-accent w-5 text-center"></i> Nature Immersion</div>
+                        <div class="flex items-center gap-3"><i class="fa-solid fa-users text-brand-accent w-5 text-center"></i> Community Driven</div>
+                        <div class="flex items-center gap-3"><i class="fa-solid fa-shield-halved text-brand-accent w-5 text-center"></i> Safety First</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ FOUNDER ═══════════════════ -->
+    <section id="founder" class="py-24 lg:py-32 bg-brand-light">
+        <div class="container mx-auto px-6 md:px-10">
+
+            <!-- Section Label -->
+            <div class="text-center mb-16 fiu">
+                <span class="text-brand-accent font-semibold uppercase tracking-[.2em] text-xs mb-4 block">Leadership</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-medium text-brand-dark">Meet the Founder</h2>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24 max-w-6xl mx-auto">
+
+                <!-- Photo -->
+                <div class="w-full lg:w-5/12 fiu flex-shrink-0">
+                    <div class="relative">
+                        <img src="https://kommodo.ai/i/vz8wRauyUfQT6YVzKp6Z"
+                             alt="Mangal Thakur — Founder, The Himalayan Explorers"
+                             class="w-full h-auto rounded shadow-2xl object-cover aspect-[3/4]">
+                        <!-- Name Tag -->
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6 rounded-b">
+                            <h3 class="font-serif text-white text-2xl font-medium">Mangal Thakur</h3>
+                            <p class="text-gray-300 text-sm mt-1">Founder, The Himalayan Explorers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bio -->
+                <div class="w-full lg:w-7/12 fiu">
+                    <p class="text-brand-muted mb-6 text-[1.05rem] leading-relaxed font-light">
+                        Born and raised amidst the towering peaks of the Himalayas, <strong class="text-brand-dark font-medium">Mangal Thakur</strong> possesses an intrinsic understanding of the mountains that can only come from a lifetime of living in them.
+                    </p>
+                    <p class="text-brand-muted mb-6 text-[1.05rem] leading-relaxed font-light">
+                        His life has been defined by exploring trails, studying weather patterns, guiding adventurers, and embracing the rich local mountain culture. Every expedition led by Mangal reflects his personal commitment to safety, authenticity, and meaningful connection with nature.
+                    </p>
+                    <p class="text-brand-muted mb-10 text-[1.05rem] leading-relaxed font-light">
+                        Under his leadership, The Himalayan Explorers has become a trusted name for travellers seeking genuine mountain experiences — built on trust, local expertise, and an unwavering passion for the wilderness.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 text-sm">
+                        <span class="bg-white border border-gray-200 px-4 py-2 rounded-sm text-brand-dark font-medium"><i class="fa-solid fa-route text-brand-accent mr-2"></i>Local Expertise</span>
+                        <span class="bg-white border border-gray-200 px-4 py-2 rounded-sm text-brand-dark font-medium"><i class="fa-solid fa-shield-heart text-brand-accent mr-2"></i>Safety Leader</span>
+                        <span class="bg-white border border-gray-200 px-4 py-2 rounded-sm text-brand-dark font-medium"><i class="fa-solid fa-heart text-brand-accent mr-2"></i>Passionate Guide</span>
+                        <span class="bg-white border border-gray-200 px-4 py-2 rounded-sm text-brand-dark font-medium"><i class="fa-solid fa-handshake text-brand-accent mr-2"></i>Trusted Leader</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ WHY CHOOSE US ═══════════════════ -->
+    <section id="why-us" class="py-24 lg:py-32 bg-brand-dark text-white">
+        <div class="container mx-auto px-6 md:px-10">
+            <div class="max-w-3xl mx-auto text-center mb-16 fiu">
+                <span class="text-brand-accent font-semibold uppercase tracking-[.2em] text-xs mb-4 block">The Difference</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-medium">Why Choose Us</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14 max-w-6xl mx-auto">
+                <div class="text-center fiu">
+                    <div class="w-14 h-14 mx-auto rounded-full border border-brand-accent/30 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-map-location-dot text-xl text-brand-accent"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-2">Experienced Local Guides</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Deep-rooted knowledge of every trail and terrain in the Himalayas.</p>
+                </div>
+                <div class="text-center fiu" style="transition-delay:80ms">
+                    <div class="w-14 h-14 mx-auto rounded-full border border-brand-accent/30 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-heart-pulse text-xl text-brand-accent"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-2">Safety First</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Uncompromised protocols, medical kits, and emergency preparedness.</p>
+                </div>
+                <div class="text-center fiu" style="transition-delay:160ms">
+                    <div class="w-14 h-14 mx-auto rounded-full border border-brand-accent/30 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-campground text-xl text-brand-accent"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-2">Quality Equipment</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">High-end camping gear for warmth, comfort, and reliability.</p>
+                </div>
+                <div class="text-center fiu" style="transition-delay:240ms">
+                    <div class="w-14 h-14 mx-auto rounded-full border border-brand-accent/30 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-hand-holding-hand text-xl text-brand-accent"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-2">Personal Attention</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Small group sizes ensuring individualized care and guidance.</p>
+                </div>
+                <div class="text-center fiu">
+                    <div class="w-14 h-14 mx-auto rounded-full border border-brand-accent/30 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-compass text-xl text-brand-accent"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-2">Authentic Experiences</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Immersive cultural, culinary, and wilderness journeys.</p>
+                </div>
+                <div class="text-center fiu" style="transition-delay:80ms">
+                    <div class="w-14 h-14 mx-auto rounded-full border border-brand-accent/30 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-image text-xl text-brand-accent"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-2">Beautiful Locations</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Handpicked trails revealing nature's finest masterpieces.</p>
+                </div>
+                <div class="text-center fiu" style="transition-delay:160ms">
+                    <div class="w-14 h-14 mx-auto rounded-full border border-brand-accent/30 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-star text-xl text-brand-accent"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-2">Trusted By Adventurers</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">5.0★ rated consistently by explorers worldwide.</p>
+                </div>
+                <div class="text-center fiu" style="transition-delay:240ms">
+                    <div class="w-14 h-14 mx-auto rounded-full border border-brand-accent/30 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-headset text-xl text-brand-accent"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-2">24/7 Support</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Always available for guidance, queries, and assistance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ GALLERY ═══════════════════ -->
+    <section id="gallery" class="py-24 lg:py-32 bg-white">
+        <div class="container mx-auto px-6 md:px-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-14 fiu">
+                <div>
+                    <span class="text-brand-accent font-semibold uppercase tracking-[.2em] text-xs mb-4 block">Captures</span>
+                    <h2 class="font-serif text-4xl lg:text-5xl font-medium text-brand-dark">Photo Gallery</h2>
+                </div>
+                <p class="text-brand-muted font-light italic text-sm mt-4 md:mt-0">Real moments from our expeditions</p>
+            </div>
+
+            <div class="masonry fiu">
+                <div class="m-item" onclick="openLb('https://kommodo.ai/i/e4hl6UMCRo3MWeZBry9s')">
+                    <img src="https://kommodo.ai/i/e4hl6UMCRo3MWeZBry9s" alt="Himalayan Vista" loading="lazy">
+                </div>
+                <div class="m-item" onclick="openLb('https://kommodo.ai/i/eXw4vZcpGgXP3PUTnDrV')">
+                    <img src="https://kommodo.ai/i/eXw4vZcpGgXP3PUTnDrV" alt="Mountain Trail" loading="lazy">
+                </div>
+                <div class="m-item" onclick="openLb('https://kommodo.ai/i/UxyP2a9PwAff3j8ERyX8')">
+                    <img src="https://kommodo.ai/i/UxyP2a9PwAff3j8ERyX8" alt="Campsite" loading="lazy">
+                </div>
+                <div class="m-item" onclick="openLb('https://kommodo.ai/i/gxwJYNFY7ww9tcCFHbjj')">
+                    <img src="https://kommodo.ai/i/gxwJYNFY7ww9tcCFHbjj" alt="Trekking Group" loading="lazy">
+                </div>
+                <div class="m-item" onclick="openLb('https://kommodo.ai/i/gm3OF6tfjD5sph7YWG8L')">
+                    <img src="https://kommodo.ai/i/gm3OF6tfjD5sph7YWG8L" alt="Adventure Moment" loading="lazy">
+                </div>
+                <div class="m-item" onclick="openLb('https://kommodo.ai/i/Qk6GWFL8aeusYwlK0zj8')">
+                    <img src="https://kommodo.ai/i/Qk6GWFL8aeusYwlK0zj8" alt="Summit View" loading="lazy">
+                </div>
+                <div class="m-item" onclick="openLb('https://kommodo.ai/i/Ov280WsMAJF2R3CIMWUu')">
+                    <img src="https://kommodo.ai/i/Ov280WsMAJF2R3CIMWUu" alt="Himalayan Landscape" loading="lazy">
+                </div>
+                <div class="m-item" onclick="openLb('https://kommodo.ai/i/YD3ozLt2lBZTwuu3Tvfn')">
+                    <img src="https://kommodo.ai/i/YD3ozLt2lBZTwuu3Tvfn" alt="Mountain View" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ TESTIMONIAL ═══════════════════ -->
+    <section id="reviews" class="py-24 bg-brand-cream">
+        <div class="container mx-auto px-6 md:px-10 text-center max-w-4xl fiu">
+            <div class="text-[#f59e0b] text-xl mb-6 tracking-wider">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <blockquote class="font-serif text-xl md:text-2xl lg:text-[1.7rem] text-brand-dark leading-relaxed mb-8 italic">
+                "Best experience with Sir Mangal Thakur. Best amenities and highly experienced instructors. The location was amazing, the tents were comfortable, the equipment quality was excellent, and the planning was outstanding. Everyone should go with them."
+            </blockquote>
+            <cite class="not-italic">
+                <span class="text-brand-accent font-semibold tracking-[.12em] uppercase text-sm">Dr. Vikrant Wanmali</span>
+                <span class="block text-brand-muted text-xs mt-1 tracking-wide">Google Review — 5.0 ★</span>
+            </cite>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ INSTAGRAM ═══════════════════ -->
+    <section class="py-16 bg-white border-t border-gray-100 text-center">
+        <div class="container mx-auto px-6 fiu">
+            <i class="fa-brands fa-instagram text-3xl text-brand-dark mb-3 block"></i>
+            <h3 class="font-serif text-xl font-medium text-brand-dark mb-2">Follow Our Journey</h3>
+            <a href="https://www.instagram.com/thehimalayanexplorers" target="_blank" rel="noopener" class="text-brand-accent hover:text-brand-warm transition font-medium tracking-wide text-sm">
+                @thehimalayanexplorers
+            </a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ CONTACT ═══════════════════ -->
+    <section id="contact" class="py-24 lg:py-32 bg-brand-light">
+        <div class="container mx-auto px-6 md:px-10">
+            <div class="flex flex-col lg:flex-row gap-16 lg:gap-20">
+
+                <!-- Left Column: Contact Info -->
+                <div class="w-full lg:w-5/12 fiu">
+                    <span class="text-brand-accent font-semibold uppercase tracking-[.2em] text-xs mb-4 block">Connect</span>
+                    <h2 class="font-serif text-4xl font-medium mb-4 text-brand-dark">Get in Touch</h2>
+                    <p class="text-brand-muted font-light mb-10 leading-relaxed">Have a question or ready to start your adventure? Reach out — we'd love to hear from you.</p>
+
+                    <div class="space-y-8">
+                        <a href="tel:+919418503080" class="flex items-start gap-4 group">
+                            <div class="w-12 h-12 rounded-full bg-brand-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-accent transition">
+                                <i class="fa-solid fa-phone text-brand-accent group-hover:text-white transition"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-brand-muted uppercase tracking-[.15em] mb-1 font-medium">Call Us</p>
+                                <p class="text-lg font-medium text-brand-dark group-hover:text-brand-accent transition">+91 94185 03080</p>
+                            </div>
+                        </a>
+
+                        <a href="https://wa.me/919418503080?text=Hello%20The%20Himalayan%20Explorers,%20I%20would%20like%20to%20know%20more%20about%20your%20adventures." target="_blank" class="flex items-start gap-4 group">
+                            <div class="w-12 h-12 rounded-full bg-[#25D366]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#25D366] transition">
+                                <i class="fa-brands fa-whatsapp text-[#25D366] text-lg group-hover:text-white transition"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-brand-muted uppercase tracking-[.15em] mb-1 font-medium">WhatsApp</p>
+                                <p class="text-lg font-medium text-brand-dark group-hover:text-[#25D366] transition">Message us directly</p>
+                            </div>
+                        </a>
+
+                        <a href="https://maps.google.com/?q=Nasogi,+Manali,+Himachal+Pradesh+175131" target="_blank" class="flex items-start gap-4 group">
+                            <div class="w-12 h-12 rounded-full bg-brand-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-accent transition">
+                                <i class="fa-solid fa-location-dot text-brand-accent group-hover:text-white transition"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-brand-muted uppercase tracking-[.15em] mb-1 font-medium">Location</p>
+                                <p class="text-brand-dark font-medium leading-relaxed group-hover:text-brand-accent transition">
+                                    Nasogi, Manali<br>Himachal Pradesh 175131
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Form -->
+                <div class="w-full lg:w-7/12 bg-white p-8 md:p-12 rounded shadow-sm fiu">
+                    <h3 class="font-serif text-2xl font-medium text-brand-dark mb-8">Send an Inquiry</h3>
+                    <form onsubmit="event.preventDefault(); this.querySelector('.submit-btn').textContent='Sent ✓'; setTimeout(()=>{ alert('Thank you! We will get back to you shortly.'); this.reset(); this.querySelector('.submit-btn').textContent='Send Message'; },400);">
+                        <div class="space-y-6 mb-8">
+                            <input type="text" placeholder="Your Name" required class="fi">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <input type="tel" placeholder="Phone Number" required class="fi">
+                                <input type="email" placeholder="Email Address" required class="fi">
+                            </div>
+                            <textarea rows="4" placeholder="Your Message" class="fi resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn bg-brand-dark text-white px-10 py-4 font-semibold uppercase tracking-[.15em] text-sm hover:bg-brand-accent transition-colors w-full sm:w-auto">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer class="bg-brand-dark text-white pt-20 pb-10">
+        <div class="container mx-auto px-6 md:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-gray-800 pb-14 mb-8">
+
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="https://kommodo.ai/i/ueoSeLx4Be1d8ROB81vp" alt="Logo" class="w-12 h-12 rounded-full">
+                        <span class="font-serif text-lg">The Himalayan Explorers</span>
+                    </div>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed mb-6 max-w-sm">
+                        Premium adventure tourism built on trust, local expertise, and authentic mountain experiences based in Manali.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/thehimalayanexplorers" target="_blank" class="text-gray-500 hover:text-white transition text-lg" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/919418503080" target="_blank" class="text-gray-500 hover:text-white transition text-lg" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="tel:+919418503080" class="text-gray-500 hover:text-white transition text-lg" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div class="md:pl-10">
+                    <h4 class="font-serif text-base mb-6 tracking-wide">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm font-light">
+                        <li><a href="#about" class="hover:text-brand-accent transition">Our Story</a></li>
+                        <li><a href="#founder" class="hover:text-brand-accent transition">Meet The Founder</a></li>
+                        <li><a href="#why-us" class="hover:text-brand-accent transition">Why Choose Us</a></li>
+                        <li><a href="#gallery" class="hover:text-brand-accent transition">Photo Gallery</a></li>
+                        <li><a href="#contact" class="hover:text-brand-accent transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-serif text-base mb-6 tracking-wide">Contact</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm font-light">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-0.5 text-brand-accent"></i>
+                            Nasogi, Manali, H.P. 175131
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-brand-accent"></i>
+                            <a href="tel:+919418503080" class="hover:text-white transition">+91 94185 03080</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-star text-brand-accent"></i>
+                            5.0 ★ Google Rated
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-gray-600 text-xs tracking-wide">
+                <p>&copy; <span id="year"></span> The Himalayan Explorers. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Explore Beyond Limits</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════ FLOATING BUTTONS ═══════════════════ -->
+
+    <!-- Left: Contact Badge + WhatsApp -->
+    <div class="fixed bottom-6 left-6 z-[90] flex flex-col items-start gap-3">
+        <!-- Contact Info Badge ABOVE the WhatsApp button -->
+        <a href="tel:+919418503080" class="float-contact-badge flex items-center gap-2">
+            <i class="fa-solid fa-phone text-brand-accent text-xs"></i>
+            <span>+91 94185 03080</span>
+        </a>
+        <!-- WhatsApp -->
+        <a href="https://wa.me/919418503080?text=Hello%20The%20Himalayan%20Explorers,%20I%20would%20like%20to%20know%20more%20about%20your%20adventures." target="_blank" class="w-14 h-14 bg-[#25D366] text-white rounded-full flex justify-center items-center text-[1.6rem] shadow-lg hover:-translate-y-1 transition-transform" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Right: Call (Mobile) + Scroll to Top -->
+    <div class="fixed bottom-6 right-6 z-[90] flex flex-col gap-3">
+        <a href="tel:+919418503080" class="w-12 h-12 bg-brand-dark border-2 border-white text-white rounded-full flex justify-center items-center text-lg shadow-lg md:hidden hover:-translate-y-1 transition-transform" aria-label="Call">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <button id="scrollToTop" class="w-12 h-12 bg-brand-accent text-white rounded-full flex justify-center items-center text-lg shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:-translate-y-1" aria-label="Scroll to top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- ═══════════════════ LIGHTBOX ═══════════════════ -->
+    <div id="lightbox" onclick="closeLb()">
+        <img id="lb-img" src="" alt="Fullscreen View">
+        <button class="absolute top-6 right-8 text-white text-4xl hover:text-brand-accent transition focus:outline-none" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
+    <script>
+        // Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => document.getElementById('loader').classList.add('hide'), 400);
+        });
+
+        // Navbar scroll
+        const nav = document.getElementById('navbar');
+        const stt = document.getElementById('scrollToTop');
+
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            nav.classList.toggle('scrolled', y > 60);
+            if (y > 60) { nav.classList.remove('py-5'); nav.classList.add('py-3'); }
+            else { nav.classList.add('py-5'); nav.classList.remove('py-3'); }
+            stt.classList.toggle('opacity-0', y <= 500);
+            stt.classList.toggle('pointer-events-none', y <= 500);
+            stt.classList.toggle('opacity-100', y > 500);
+        }, { passive: true });
+
+        stt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Mobile Menu
+        const mobBtn = document.getElementById('mob-btn');
+        const mobMenu = document.getElementById('mob-menu');
+        
+        mobBtn.addEventListener('click', () => {
+            const open = !mobMenu.classList.contains('hidden');
+            mobMenu.classList.toggle('hidden', open);
+            mobMenu.classList.toggle('flex', !open);
+            const ic = mobBtn.querySelector('i');
+            ic.classList.toggle('fa-bars', open);
+            ic.classList.toggle('fa-xmark', !open);
+        });
+
+        document.querySelectorAll('.mob-l').forEach(l => {
+            l.addEventListener('click', () => {
+                mobMenu.classList.add('hidden');
+                mobMenu.classList.remove('flex');
+                const ic = mobBtn.querySelector('i');
+                ic.classList.add('fa-bars');
+                ic.classList.remove('fa-xmark');
+            });
+        });
+
+        // Hero Slider
+        const slides = document.querySelectorAll('.hero-slide');
+        let cur = 0;
+        setInterval(() => {
+            slides[cur].classList.remove('active');
+            cur = (cur + 1) % slides.length;
+            slides[cur].classList.add('active');
+        }, 6000);
+
+        // Lightbox
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lb-img');
+        window.openLb = src => { lbImg.src = src; lb.classList.add('active'); document.body.style.overflow = 'hidden'; };
+        window.closeLb = () => { lb.classList.remove('active'); document.body.style.overflow = ''; };
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+        // Scroll Reveal
+        const obs = new IntersectionObserver((entries, o) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); o.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.fiu').forEach(el => obs.observe(el));
+    </script>
+</body>
+</html>
